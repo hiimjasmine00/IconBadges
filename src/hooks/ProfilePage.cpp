@@ -52,7 +52,7 @@ $on_mod(Loaded) {
         "This user has designed several icons for <co>Geometry</c> <cj>Dash</c>. Click the badge above to learn more!",
         [] (const alpha::badgify::Badge& badgeFromAlpha) {
             if (!IconBadges::enabled) return;
-            if (badgeFromAlpha.location != alpha::badgify::Location::Profile) return;
+            if (badgeFromAlpha.location == alpha::badgify::Location::Comment) return;
             GJUserScore* score = badgeFromAlpha.user.data();
             if (!IconBadges::badges.contains(score->m_accountID)) return;
 
@@ -70,7 +70,7 @@ $on_mod(Loaded) {
                 )
             );
 
-            alpha::badgify::showBadge(badgeFromAlpha, geode::Ref(badgeButton));
+            alpha::badgify::showBadge(badgeFromAlpha, badgeButton);
         }
     );
 }
