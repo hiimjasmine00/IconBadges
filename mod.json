@@ -1,5 +1,5 @@
 {
-    "geode": "5.0.0-beta.4",
+    "geode": "5.7.1",
     "gd": {
         "win": "2.2081",
         "android": "2.2081",
@@ -12,7 +12,8 @@
     "developer": "hiimjasmine00",
     "description": "Gives badges to icon designers.",
     "dependencies": {
-        "geode.node-ids": ">=v1.12.0"
+        "geode.node-ids": ">=v1.12.0",
+        "alphalaneous.badgify": ">=v1.0.2"
     },
     "resources": {
         "sprites": [
