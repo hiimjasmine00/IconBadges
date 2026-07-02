@@ -2,6 +2,7 @@
 #include "../classes/IBBadgePopup.hpp"
 #include <Geode/binding/GJUserScore.hpp>
 #include <Geode/modify/ProfilePage.hpp>
+#include <Geode/ui/Button.hpp>
 #include <jasmine/hook.hpp>
 
 #include <alphalaneous.badgify/include/Badgify.hpp>
@@ -50,7 +51,7 @@ $on_mod(Loaded) {
         "Icon Designer",
         "This user has designed several icons for <co>Geometry</c> <cj>Dash</c>. Click the badge above to learn more!",
         [] (const alpha::badgify::Badge& badgeFromAlpha) {
-            if (badge.location != alpha::badgify::Location::Comment) return;
+            if (badgeFromAlpha.location != alpha::badgify::Location::Comment) return;
             if (!IconBadges::badges.contains(badgeFromAlpha.user.data()->m_accountID)) return;
 
             CCSprite* badgeSprite = CCSprite::createWithSpriteFrameName("gj_iconBtn_off_001.png");
