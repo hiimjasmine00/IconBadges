@@ -65,12 +65,12 @@ $on_mod(Loaded) {
 
             alpha::badgify::setDescription("icon-designer"_spr,
                 fmt::format(
-                    "<cg>{}</c> has designed several icons for <co>Geometry</c> <cj>Dash</c>. Click the badge above to learn more!",
+                    "<cg>{}</c> has designed several icons for <co>Geometry Dash</c>. Click the badge above to learn more!",
                     static_cast<std::string>(score->m_userName)
                 )
             );
 
-            alpha::badgify::showBadge(badgeFromAlpha, badgeButton);
+            alpha::badgify::showBadge(badgeFromAlpha, geode::Ref(badgeButton));
         }
     );
 }
