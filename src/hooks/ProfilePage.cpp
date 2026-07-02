@@ -52,7 +52,8 @@ $on_mod(Loaded) {
         "This user has designed several icons for <co>Geometry</c> <cj>Dash</c>. Click the badge above to learn more!",
         [] (const alpha::badgify::Badge& badgeFromAlpha) {
             if (badgeFromAlpha.location != alpha::badgify::Location::Comment) return;
-            if (!IconBadges::badges.contains(badgeFromAlpha.user.data()->m_accountID)) return;
+            GJUserScore* score = badgeFromAlpha.user.data();
+            if (!IconBadges::badges.contains(score->m_accountID)) return;
 
             CCSprite* badgeSprite = CCSprite::createWithSpriteFrameName("gj_iconBtn_off_001.png");
             badgeSprite->setScale(0.65f);
@@ -60,6 +61,13 @@ $on_mod(Loaded) {
             geode::Button* badgeButton = geode::Button::createWithNode(badgeSprite, [userScoreRef = badgeFromAlpha.user](auto sender) {
                 IBBadgePopup::create(userScoreRef.data())->show();
             });
+
+            alpha::badgify::setDescription("icon-designer"_spr,
+                fmt::format(
+                    "<cg>{}</c> has designed several icons for <co>Geometry</c> <cj>Dash</c>. Click the badge above to learn more!",
+                    static_cast<std::string>(score->m_userName)
+                )
+            );
 
             alpha::badgify::showBadge(badgeFromAlpha, badgeButton);
         }
