@@ -51,7 +51,7 @@ $on_mod(Loaded) {
         "Icon Designer",
         "This user has designed several icons for <co>Geometry</c> <cj>Dash</c>. Click the badge above to learn more!",
         [] (const alpha::badgify::Badge& badgeFromAlpha) {
-            if (badgeFromAlpha.location != alpha::badgify::Location::Comment) return;
+            if (!IconBadges::enabled) return;
             GJUserScore* score = badgeFromAlpha.user.data();
             if (!IconBadges::badges.contains(score->m_accountID)) return;
 
