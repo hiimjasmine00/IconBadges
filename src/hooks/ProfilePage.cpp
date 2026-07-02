@@ -57,7 +57,7 @@ $on_mod(Loaded) {
             badgeSprite->setScale(0.65f);
 
             geode::Button* badgeButton = geode::Button::createWithNode(badgeSprite, [userScoreRef = badgeFromAlpha.user](auto sender) {
-                IBBadgePopup::create(userScoreRef.data)->show();
+                IBBadgePopup::create(userScoreRef.data())->show();
             });
 
             alpha::badgify::showBadge(badgeFromAlpha, badgeButton);
