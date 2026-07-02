@@ -4,8 +4,11 @@
 #include <Geode/modify/ProfilePage.hpp>
 #include <jasmine/hook.hpp>
 
+#include <alphalaneous.badgify/include/Badgify.hpp>
+
 using namespace geode::prelude;
 
+/*
 class $modify(IBProfilePage, ProfilePage) {
     struct Fields {
         bool m_hasBadge;
@@ -39,3 +42,25 @@ class $modify(IBProfilePage, ProfilePage) {
         IBBadgePopup::create(m_score)->show();
     }
 };
+*/
+
+$on_mod(Loaded) {
+    alpha::badgify::registerBadge(
+        "icon-designer"_spr,
+        "Icon Designer",
+        "This user has designed several icons for <co>Geometry</c> <cj>Dash</c>. Click the badge above to learn more!",
+        [] (const alpha::badgify::Badge& badgeFromAlpha) {
+            if (badge.location != alpha::badgify::Location::Comment) return;
+            if (!IconBadges::badges.contains(badgeFromAlpha.user.data()->m_accountID)) return;
+
+            CCSprite* badgeSprite = CCSprite::createWithSpriteFrameName("gj_iconBtn_off_001.png");
+            badgeSprite->setScale(0.65f);
+
+            geode::Button* badgeButton = geode::Button::createWithNode(badgeSprite, [userScoreRef = badgeFromAlpha.user](auto sender) {
+                IBBadgePopup::create(userScoreRef.data)->show();
+            });
+
+            alpha::badgify::showBadge(badgeFromAlpha, badgeButton);
+        }
+    );
+}
