@@ -8,6 +8,8 @@
 #include <Geode/binding/GJListLayer.hpp>
 #include <Geode/binding/GJUserScore.hpp>
 #include <Geode/binding/MenuLayer.hpp>
+#include <Geode/cocos/cocoa/CCInteger.h>
+#include <Geode/cocos/layers_scenes_transitions_nodes/CCTransition.h>
 #include <Geode/loader/Mod.hpp>
 
 using namespace geode::prelude;

@@ -1,6 +1,7 @@
 #include "../IconBadges.hpp"
 #include "../classes/IBLeaderboardLayer.hpp"
 #include <Geode/binding/FLAlertLayer.hpp>
+#include <Geode/cocos/layers_scenes_transitions_nodes/CCTransition.h>
 #include <Geode/modify/MenuLayer.hpp>
 #include <Geode/ui/BasedButtonSprite.hpp>
 

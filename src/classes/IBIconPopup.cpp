@@ -6,7 +6,6 @@
 #include <Geode/binding/GJUserScore.hpp>
 #include <Geode/binding/ItemInfoPopup.hpp>
 #include <Geode/binding/SimplePlayer.hpp>
-#include <jasmine/string.hpp>
 
 using namespace geode::prelude;
 
@@ -29,7 +28,7 @@ bool IBIconPopup::init(GJUserScore* score, IconType type) {
     auto size = ids.size();
 
     setID("IBIconPopup");
-    setTitle(fmt::format("{}'s {} {}{}", JASMINE_STRING(score->m_userName), size, iconNames[(int)type], size == 1 ? "" : "s"));
+    setTitle(fmt::format("{}'s {} {}{}", score->m_userName, size, iconNames[(int)type], size == 1 ? "" : "s"));
     m_title->setID("icons-title");
     m_mainLayer->setID("main-layer");
     m_buttonMenu->setID("button-menu");
